@@ -148,7 +148,7 @@ def admin_login():
             session['is_admin'] = True
             return redirect('/admin')
 
-        error = 'Username ya password sahi nahi hai.'
+        error = error = 'Incorrect username or password.'
 
     return render_template('admin_login.html', error=error)
 if __name__ == '__main__':
