@@ -1,0 +1,21 @@
+complaint,category
+Internet is not working,Technical
+Computer is not starting,Technical
+Website is showing an error,Technical
+WiFi connection is very slow,Technical
+Login problem in student portal,Technical
+Teacher is not taking classes,Academic
+Marks are incorrect,Academic
+Assignment marks are missing,Academic
+Timetable is not updated,Academic
+Lecture notes are not available,Academic
+Fee record is incorrect,Financial
+Scholarship has not been received,Financial
+Extra fee has been charged,Financial
+Payment is not showing,Financial
+Fee deadline information is missing,Financial
+Staff is not cooperating,Management
+Classroom is not clean,Management
+University transport is late,Management
+Library is not properly managed,Management
+Complaint department is not responding,Management

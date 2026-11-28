@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body><div class="complaint-container"><h1>Welcome Back!</h1>
+<p>Login to your Complaint Management System</p>
+
+<form action="/login" method="POST">
+
+    <label>Email Address</label>
+    <input type="email" name="email" placeholder="Enter your email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter password" required>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<p>Don't have an account? <a href="/register">Register</a></p>
+
+<a href="/">Back to Home</a>
+
+</div></body>
+</html>

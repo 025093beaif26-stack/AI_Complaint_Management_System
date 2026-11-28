@@ -1,0 +1,16 @@
+text,sentiment
+I am very happy with university services,Positive
+Thank you for solving my problem,Positive
+The teachers are very helpful,Positive
+I am satisfied with the management,Positive
+The internet service is excellent,Positive
+I am very disappointed with the service,Negative
+My problem is not being solved,Negative
+The staff is very rude,Negative
+I hate this university service,Negative
+The internet is not working,Negative
+I have a question about my fee,Neutral
+Please check my attendance record,Neutral
+I want information about my timetable,Neutral
+My assignment is not uploaded yet,Neutral
+I need help with my student account,Neutral

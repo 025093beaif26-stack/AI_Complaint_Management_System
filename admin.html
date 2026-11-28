@@ -1,0 +1,54 @@
+<!DOCTYPE html><html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body><h1>Admin Dashboard</h1>
+<h2>All Student Complaints</h2><table border="1" cellpadding="10" cellspacing="0" width="95%"><tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Complaint</th>
+    <th>Category</th>
+    <th>Sentiment</th>
+    <th>Urgency</th>
+    <th>Department</th>
+    <th>Status</th>
+</tr>{% for complaint in complaints %}
+
+<tr>
+    <td>{{ complaint[0] }}</td>
+    <td>{{ complaint[1] }}</td>
+    <td>{{ complaint[3] }}</td>
+    <td>{{ complaint[4] }}</td>
+    <td>{{ complaint[5] }}</td>
+    <td>{{ complaint[6] }}</td><td>
+    {% if complaint[4] == 'Academic' %}
+        Academic Department
+    {% elif complaint[4] == 'Technical' %}
+        IT Department
+    {% elif complaint[4] == 'Financial' %}
+        Finance Department
+    {% elif complaint[4] == 'Management' %}
+        Management Department
+    {% endif %}
+</td>
+
+<td>
+    {{ complaint[7] }}
+
+    <form action="/update_status/{{ complaint[0] }}" method="POST">
+
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+        </select>
+
+        <button type="submit">Update</button>
+
+    </form>
+</td>
+
+</tr>
+{% endfor %}</table></body>
+</html>

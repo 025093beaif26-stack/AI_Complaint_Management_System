@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="complaint-container" style="max-width:900px;">
+
+    <h1>Complaint Tracking</h1>
+    <p>Check your submitted complaints and their current status.</p>
+
+    {% for complaint in complaints %}
+
+    <div style="background:#eff6ff; padding:20px; margin:15px 0; border-radius:10px;">
+
+        <h3>Complaint ID: #{{ complaint.id }}</h3>
+
+        <p>Category: {{ complaint.category }}</p>
+        <p>Sentiment: {{ complaint.sentiment }}</p>
+        <p>Priority: {{ complaint.priority }}</p>
+        <p>Status: {{ complaint.status }}</p>
+
+    </div>
+
+    {% else %}
+
+    <p>No complaints submitted yet.</p>
+
+    {% endfor %}
+
+    <a href="/submit">
+        <button>Submit New Complaint</button>
+    </a>
+
+    <a href="/">
+        <button>Back to Home</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="complaint-container" style="max-width:1100px;">
+
+    <h1>Admin Dashboard</h1>
+    <p>AI Complaint Management System</p>
+
+    <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+
+        <div class="stat-card">
+            <h2>{{ complaints|length }}</h2>
+            <p>Total Complaints</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ complaints|selectattr('status', 'equalto', 'Pending')|list|length }}</h2>
+            <p>Pending</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ complaints|selectattr('status', 'equalto', 'Resolved')|list|length }}</h2>
+            <p>Resolved</p>
+        </div>
+
+    </div>
+
+    <h2 style="margin-top:35px;">All Complaints</h2>
+
+    <div style="overflow-x:auto;">
+        <table width="100%" cellpadding="12" style="border-collapse:collapse; text-align:left;">
+
+            <tr style="background:#2563eb; color:white;">
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Sentiment</th>
+                <th>Priority</th>
+                <th>Status</th>
+            </tr>
+
+            {% for complaint in complaints %}
+            <tr>
+                <td>{{ complaint.id }}</td>
+                <td>{{ complaint.name }}</td>
+                <td>{{ complaint.category }}</td>
+                <td>{{ complaint.sentiment }}</td>
+                <td>{{ complaint.priority }}</td>
+                <td>{{ complaint.status }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
