@@ -28,6 +28,16 @@ def create_database():
             status TEXT DEFAULT 'Pending'
         )
     ''')
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS complaint_status_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        complaint_id INTEGER NOT NULL,
+        status TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        note TEXT,
+        FOREIGN KEY (complaint_id) REFERENCES complaints(id)
+    )
+''')
 
     conn.commit()
     conn.close()
@@ -62,7 +72,11 @@ def submit():
         (name, email, complaint, category, sentiment, urgency)
         VALUES (?, ?, ?, ?, ?, ?)
     ''', (name, email, complaint, category, sentiment, urgency))
-    complaint_id = cursor.lastrowid     
+    complaint_id = cursor.lastrowid  
+    cursor.execute(
+    "INSERT INTO complaint_status_history (complaint_id, status, note) VALUES (?, ?, ?)",
+    (complaint_id, 'Pending', 'Complaint submitted')
+)
     conn.commit()
     conn.close()
 
@@ -129,6 +143,10 @@ def update_status(complaint_id):
         "UPDATE complaints SET status = ? WHERE id = ?",
         (status, complaint_id)
     )
+    cursor.execute(
+    "INSERT INTO complaint_status_history (complaint_id, status, note) VALUES (?, ?, ?)",
+    (complaint_id, status, 'Status updated by admin')
+)
 
     conn.commit()
     conn.close()
