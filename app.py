@@ -1,8 +1,9 @@
-from flask import Flask, render_template, request, redirect 
+from flask import Flask, render_template, request, redirect, session
 import joblib
 import sqlite3
-
+import os
 app = Flask(__name__)
+app.config['SECRET_KEY'] = os.environ.get('FLASK_SECRET_KEY')
 
 # Load AI models
 category_model = joblib.load('complaint_model.pkl')
@@ -102,6 +103,8 @@ def track():
 
 @app.route('/admin')
 def admin():
+        if not session.get('is_admin'):
+        return redirect('/admin/login')
 
     conn = sqlite3.connect('complaints.db')
     cursor = conn.cursor()
@@ -114,6 +117,8 @@ def admin():
     return render_template('admin.html', complaints=complaints)
 @app.route('/update_status/<int:complaint_id>', methods=['POST'])
 def update_status(complaint_id):
+        if not session.get('is_admin'):
+        return redirect('/admin/login')
 
     status = request.form['status']
 
@@ -129,5 +134,23 @@ def update_status(complaint_id):
     conn.close()
 
     return redirect('/admin')
+@app.route('/admin/login', methods=['GET', 'POST'])
+def admin_login():
+    error = None
+
+    if request.method == 'POST':
+        username = request.form.get('username', '')
+        password = request.form.get('password', '')
+
+        if (username == os.environ.get('ADMIN_USERNAME')
+                and password == os.environ.get('ADMIN_PASSWORD')):
+            session.clear()
+            session['is_admin'] = True
+            return redirect('/admin')
+
+        error = 'Username ya password sahi nahi hai.'
+
+    return render_template('admin_login.html', error=error)
 if __name__ == '__main__':
     app.run(debug=True)
+   
