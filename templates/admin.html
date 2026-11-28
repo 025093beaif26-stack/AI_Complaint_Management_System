@@ -4,7 +4,32 @@
    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body><h1>Admin Dashboard</h1>
-<h2>All Student Complaints</h2><table border="1" cellpadding="10" cellspacing="0" width="95%"><tr>
+<h2>All Student Complaints</h2><form method="GET" action="/admin">
+  <input
+    type="text"
+    name="search"
+    placeholder="Search by ID, name, or complaint"
+    value="{{ search }}"
+  >
+
+  <input
+    type="text"
+    name="status"
+    placeholder="Status, e.g. Pending"
+    value="{{ status_filter }}"
+  >
+
+  <input
+    type="text"
+    name="urgency"
+    placeholder="Urgency, e.g. High"
+    value="{{ urgency_filter }}"
+  >
+
+  <button type="submit">Filter</button>
+  <a href="/admin">Clear</a>
+</form>
+    <table border="1" cellpadding="10" cellspacing="0" width="95%"><tr>
     <th>ID</th>
     <th>Name</th>
     <th>Complaint</th>
