@@ -65,14 +65,13 @@ def submit():
     conn.commit()
     conn.close()
 
-    return f"""
-    <h1>Complaint Submitted Successfully!</h1>
-    <h2>AI Analysis Results</h2>
-    <p>Category: {category}</p>
-    <p>Sentiment: {sentiment}</p>
-    <p>Urgency: {urgency}</p>
-    <p>Status: Pending</p>
-    """
+   return render_template(
+    'result.html',
+    category=category,
+    sentiment=sentiment,
+    urgency=urgency,
+    status='Pending'
+)
 
 @app.route('/admin')
 def admin():
