@@ -61,7 +61,7 @@ def submit():
         (name, email, complaint, category, sentiment, urgency)
         VALUES (?, ?, ?, ?, ?, ?)
     ''', (name, email, complaint, category, sentiment, urgency))
-
+    complaint_id = cursor.lastrowid     
     conn.commit()
     conn.close()
 
@@ -70,7 +70,8 @@ def submit():
     category=category,
     sentiment=sentiment,
     urgency=urgency,
-    status='Pending'
+    status='Pending',
+complaint_id=complaint_id
 )
 
 @app.route('/admin')
