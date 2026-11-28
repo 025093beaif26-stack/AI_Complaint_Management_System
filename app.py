@@ -136,33 +136,41 @@ def admin():
     conn = sqlite3.connect('complaints.db')
     cursor = conn.cursor()
 
-   search = request.args.get('search', '').strip()
-status_filter = request.args.get('status', '')
-urgency_filter = request.args.get('urgency', '')
+    search = request.args.get('search', '').strip()
+    status_filter = request.args.get('status', '').strip()
+    urgency_filter = request.args.get('urgency', '').strip()
 
-query = 'SELECT * FROM complaints WHERE 1=1'
-params = []
+    query = 'SELECT * FROM complaints WHERE 1=1'
+    params = []
 
-if search:
-    term = f'%{search}%'
-    query += (
-        ' AND (CAST(id AS TEXT) LIKE ? '
-        'OR name LIKE ? OR complaint LIKE ?)'
+    if search:
+        term = f'%{search}%'
+        query += (
+            ' AND (CAST(id AS TEXT) LIKE ? '
+            'OR name LIKE ? OR complaint LIKE ?)'
+        )
+        params.extend([term, term, term])
+
+    if status_filter:
+        query += ' AND status = ?'
+        params.append(status_filter)
+
+    if urgency_filter:
+        query += ' AND urgency = ?'
+        params.append(urgency_filter)
+
+    query += ' ORDER BY id DESC'
+    cursor.execute(query, params)
+    complaints = cursor.fetchall()
+    conn.close()
+
+    return render_template(
+        'admin.html',
+        complaints=complaints,
+        search=search,
+        status_filter=status_filter,
+        urgency_filter=urgency_filter
     )
-    params.extend([term, term, term])
-
-if status_filter:
-    query += ' AND status = ?'
-    params.append(status_filter)
-
-if urgency_filter:
-    query += ' AND urgency = ?'
-    params.append(urgency_filter)
-
-query += ' ORDER BY id DESC'
-cursor.execute(query, params)
-complaints = cursor.fetchall()
-
        return render_template(
         'admin.html',
         complaints=complaints,
