@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="complaint-container">
+    <h1>Admin Login</h1>
+    <form action="/admin/login" method="POST">
+      <label>Username</label>
+      <input name="username" required>
+      <label>Password</label>
+      <input name="password" type="password" required>
+      <button type="submit">Log In</button>
+    </form>
+    {% if error %}<p>{{ error }}</p>{% endif %}
+    <a href="/">Back to Home</a>
+  </div>
+</body>
+</html>
