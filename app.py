@@ -171,7 +171,7 @@ def admin():
         status_filter=status_filter,
         urgency_filter=urgency_filter
     )
-       return render_template(
+          return render_template(
         'admin.html',
         complaints=complaints,
         search=search,
