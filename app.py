@@ -171,13 +171,7 @@ def admin():
         status_filter=status_filter,
         urgency_filter=urgency_filter
     )
-          return render_template(
-        'admin.html',
-        complaints=complaints,
-        search=search,
-        status_filter=status_filter,
-        urgency_filter=urgency_filter
-    )
+        
 @app.route('/update_status/<int:complaint_id>', methods=['POST'])
 def update_status(complaint_id):
     if not session.get('is_admin'):
