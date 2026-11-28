@@ -65,14 +65,14 @@ def submit():
     conn.commit()
     conn.close()
 
-   return render_template(
-    'result.html',
-    category=category,
-    sentiment=sentiment,
-    urgency=urgency,
-    status='Pending',
-complaint_id=complaint_id
-)
+      return render_template(
+        'result.html',
+        category=category,
+        sentiment=sentiment,
+        urgency=urgency,
+        status='Pending',
+        complaint_id=complaint_id
+    )
 @app.route('/track', methods=['GET', 'POST'])
 def track():
     complaint = None
