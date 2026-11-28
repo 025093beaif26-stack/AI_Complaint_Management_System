@@ -39,7 +39,9 @@ create_database()
 def home():
     return render_template('index.html')
 
-
+@app.route('/submit', methods=['GET'])
+def submit_form():
+    return render_template('submit_complaint.html')
 @app.route('/submit', methods=['POST'])
 def submit():
 
