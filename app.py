@@ -117,7 +117,7 @@ def admin():
     return render_template('admin.html', complaints=complaints)
 @app.route('/update_status/<int:complaint_id>', methods=['POST'])
 def update_status(complaint_id):
-        if not session.get('is_admin'):
+    if not session.get('is_admin'):
         return redirect('/admin/login')
 
     status = request.form['status']
