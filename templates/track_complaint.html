@@ -24,6 +24,19 @@
         <p>Sentiment: {{ complaint[2] }}</p>
         <p>Urgency: {{ complaint[3] }}</p>
         <p>Status: {{ complaint[4] }}</p>
+    <h3>Status Timeline</h3>
+{% if history %}
+  <ul>
+    {% for update in history %}
+      <li>
+        {{ update[0] }} — {{ update[1] }}
+        {% if update[2] %} — {{ update[2] }}{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+<p>No status updates yet.</p>
+{% endif %}
       {% else %}
         <p>No complaint found for this ID. Please check the ID and try again.
       {% endif %}
