@@ -65,7 +65,7 @@ def submit():
     conn.commit()
     conn.close()
 
-      return render_template(
+    return render_template(
         'result.html',
         category=category,
         sentiment=sentiment,
