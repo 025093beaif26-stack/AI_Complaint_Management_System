@@ -73,6 +73,32 @@ def submit():
     status='Pending',
 complaint_id=complaint_id
 )
+@app.route('/track', methods=['GET', 'POST'])
+def track():
+    complaint = None
+    searched = False
+
+    if request.method == 'POST':
+        searched = True
+        complaint_id = request.form.get('complaint_id', '').strip()
+
+        if complaint_id.isdigit():
+            conn = sqlite3.connect('complaints.db')
+            cursor = conn.cursor()
+            cursor.execute(
+                'SELECT id, category, sentiment, urgency, status '
+                'FROM complaints WHERE id = ?',
+                (int(complaint_id),)
+            )
+            complaint = cursor.fetchone()
+            conn.close()
+
+    return render_template(
+        'track_complaint.html',
+        complaint=complaint,
+        searched=searched
+    )
+
 
 @app.route('/admin')
 def admin():
