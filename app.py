@@ -91,6 +91,7 @@ def submit():
 @app.route('/track', methods=['GET', 'POST'])
 def track():
     complaint = None
+    history = []
     searched = False
 
     if request.method == 'POST':
@@ -100,18 +101,30 @@ def track():
         if complaint_id.isdigit():
             conn = sqlite3.connect('complaints.db')
             cursor = conn.cursor()
+
             cursor.execute(
                 'SELECT id, category, sentiment, urgency, status '
                 'FROM complaints WHERE id = ?',
                 (int(complaint_id),)
             )
             complaint = cursor.fetchone()
+
+            if complaint:
+                cursor.execute(
+                    'SELECT status, updated_at, note '
+                    'FROM complaint_status_history '
+                    'WHERE complaint_id = ? ORDER BY id',
+                    (int(complaint_id),)
+                )
+                history = cursor.fetchall()
+
             conn.close()
 
     return render_template(
         'track_complaint.html',
         complaint=complaint,
-        searched=searched
+        searched=searched,
+        history=history
     )
 
 
