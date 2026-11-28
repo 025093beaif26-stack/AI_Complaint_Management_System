@@ -103,7 +103,7 @@ def track():
 
 @app.route('/admin')
 def admin():
-        if not session.get('is_admin'):
+    if not session.get('is_admin'):
         return redirect('/admin/login')
 
     conn = sqlite3.connect('complaints.db')
