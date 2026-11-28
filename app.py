@@ -136,12 +136,40 @@ def admin():
     conn = sqlite3.connect('complaints.db')
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM complaints")
-    complaints = cursor.fetchall()
+   search = request.args.get('search', '').strip()
+status_filter = request.args.get('status', '')
+urgency_filter = request.args.get('urgency', '')
 
-    conn.close()
+query = 'SELECT * FROM complaints WHERE 1=1'
+params = []
 
-    return render_template('admin.html', complaints=complaints)
+if search:
+    term = f'%{search}%'
+    query += (
+        ' AND (CAST(id AS TEXT) LIKE ? '
+        'OR name LIKE ? OR complaint LIKE ?)'
+    )
+    params.extend([term, term, term])
+
+if status_filter:
+    query += ' AND status = ?'
+    params.append(status_filter)
+
+if urgency_filter:
+    query += ' AND urgency = ?'
+    params.append(urgency_filter)
+
+query += ' ORDER BY id DESC'
+cursor.execute(query, params)
+complaints = cursor.fetchall()
+
+       return render_template(
+        'admin.html',
+        complaints=complaints,
+        search=search,
+        status_filter=status_filter,
+        urgency_filter=urgency_filter
+    )
 @app.route('/update_status/<int:complaint_id>', methods=['POST'])
 def update_status(complaint_id):
     if not session.get('is_admin'):
